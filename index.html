@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FORMA – Designer Furniture & Interiors | Mumbai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ivory: #F7F3EE;
+      --ivory-dark: #EDE7DC;
+      --green: #1B3D2F;
+      --green-mid: #254D3C;
+      --green-light: #2E6048;
+      --gold: #B8863C;
+      --gold-light: #D4A855;
+      --gold-pale: #F0DDB7;
+      --charcoal: #1A1A1A;
+      --gray: #6B6A68;
+      --gray-light: #9E9D9B;
+      --white: #FFFFFF;
+      --shadow: 0 8px 40px rgba(27,61,47,0.10);
+      --shadow-strong: 0 20px 60px rgba(27,61,47,0.18);
+      --radius: 2px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--ivory); }
+    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 10px; }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 80px;
+      background: rgba(247,243,238,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,134,60,0.15);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      height: 68px;
+      box-shadow: 0 4px 30px rgba(27,61,47,0.08);
+    }
+
+    .nav-logo {
+      display: flex; flex-direction: column; gap: 1px; cursor: pointer;
+    }
+
+    .nav-logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; letter-spacing: 6px;
+      color: var(--green); text-transform: uppercase; line-height: 1;
+    }
+
+    .nav-logo-sub {
+      font-family: 'Raleway', sans-serif;
+      font-size: 8px; font-weight: 500; letter-spacing: 3px;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--charcoal);
+      text-decoration: none; position: relative; padding-bottom: 4px;
+      cursor: pointer; transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1.5px; background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--green); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--green); color: var(--white) !important;
+      padding: 10px 24px !important; letter-spacing: 2px !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--green-light) !important; color: var(--white) !important; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 5px;
+    }
+
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--green); transition: all 0.3s;
+    }
+
+    /* ===== PAGES ===== */
+    .page { display: none; padding-top: 80px; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .floating-btns {
+      position: fixed; bottom: 28px; left: 24px;
+      z-index: 999; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .float-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .float-btn:hover { transform: scale(1.08); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+    .float-whatsapp { background: #25D366; }
+    .float-call { background: var(--green); }
+
+    .float-btn svg { width: 26px; height: 26px; fill: white; }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: calc(100vh - 80px);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1600&q=85');
+      background-size: cover; background-position: center;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.0); }
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(27,61,47,0.82) 0%, rgba(27,61,47,0.35) 55%, rgba(0,0,0,0.1) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2; padding: 0 7%;
+      max-width: 780px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-tag::before {
+      content: ''; width: 40px; height: 1px; background: var(--gold-light);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 86px);
+      font-weight: 300; line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .hero h1 em {
+      font-style: italic; color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 15px; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 42px; max-width: 480px;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+
+    .hero-btns {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.8s both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: 15px 36px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(184,134,60,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 36px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      cursor: pointer; text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+      padding: 15px 36px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-green:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(27,61,47,0.3);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: fadeUp 1s ease 1.2s both;
+    }
+
+    .hero-scroll span {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollAnim 2s ease infinite;
+    }
+
+    @keyframes scrollAnim {
+      0%,100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      background: var(--green);
+      padding: 40px 5%;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px 10px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px; font-weight: 300;
+      color: var(--gold-light); line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num sup {
+      font-size: 28px; vertical-align: super;
+    }
+
+    .stat-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.65);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 100px 5%;
+    }
+
+    .section-alt {
+      background: var(--ivory-dark);
+    }
+
+    .section-green {
+      background: var(--green);
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 10px; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: ''; width: 32px; height: 1.5px; background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 400; line-height: 1.2;
+      color: var(--charcoal);
+    }
+
+    .section-title em { font-style: italic; color: var(--green); }
+
+    .section-title-light {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 400; line-height: 1.2;
+      color: var(--white);
+    }
+
+    .section-title-light em { font-style: italic; color: var(--gold-light); }
+
+    .section-subtitle {
+      font-size: 14px; font-weight: 300; line-height: 1.8;
+      color: var(--gray); max-width: 540px;
+      margin-top: 16px;
+    }
+
+    .section-subtitle-light {
+      font-size: 14px; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,0.65); max-width: 540px;
+      margin-top: 16px;
+    }
+
+    /* ===== HOME: SERVICES PREVIEW ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 44px 36px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+
+    .service-card::before {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; width: 0; height: 3px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
+    .service-card:hover::before { width: 100%; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .service-icon svg { width: 24px; height: 24px; fill: var(--gold); }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 13px; font-weight: 300; line-height: 1.8;
+      color: var(--gray);
+    }
+
+    .service-num {
+      position: absolute; top: 20px; right: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px; font-weight: 300;
+      color: rgba(27,61,47,0.04); line-height: 1;
+    }
+
+    /* ===== HOME: FEATURED CATALOGUE ===== */
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      position: relative; overflow: hidden;
+      cursor: pointer; aspect-ratio: 3/4;
+    }
+
+    .cat-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .cat-card:hover img { transform: scale(1.06); }
+
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(27,61,47,0.85) 0%, rgba(27,61,47,0.0) 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px 24px;
+    }
+
+    .cat-overlay h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 500;
+      color: var(--white); margin-bottom: 4px;
+    }
+
+    .cat-overlay span {
+      font-size: 10px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold-light);
+    }
+
+    /* ===== HOME: WHY US ===== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+
+    .why-image {
+      position: relative;
+    }
+
+    .why-image img {
+      width: 100%; height: 500px;
+      object-fit: cover;
+    }
+
+    .why-image-accent {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 200px; height: 200px;
+      border: 2px solid var(--gold);
+      z-index: -1;
+    }
+
+    .why-exp-badge {
+      position: absolute;
+      top: -24px; left: -24px;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+
+    .why-exp-badge .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px; font-weight: 300;
+      color: var(--white); line-height: 1;
+    }
+
+    .why-exp-badge .label {
+      font-size: 9px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.85);
+      text-align: center; max-width: 80px;
+    }
+
+    .why-points {
+      display: flex; flex-direction: column; gap: 28px;
+      margin-top: 36px;
+    }
+
+    .why-point {
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+
+    .why-point-icon {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      background: var(--gold-pale);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .why-point-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+
+    .why-point h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 4px;
+    }
+
+    .why-point p {
+      font-size: 13px; font-weight: 300;
+      line-height: 1.7; color: var(--gray);
+    }
+
+    /* ===== HOME: PROCESS STEPS ===== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0; position: relative;
+    }
+
+    .steps-grid::before {
+      content: ''; position: absolute;
+      top: 32px; left: 12%; right: 12%;
+      height: 1px; background: var(--gold-pale);
+    }
+
+    .step-item {
+      text-align: center; padding: 0 24px;
+    }
+
+    .step-num {
+      width: 64px; height: 64px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      background: var(--ivory);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 400;
+      color: var(--green);
+      position: relative; z-index: 1;
+    }
+
+    .step-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 10px;
+    }
+
+    .step-item p {
+      font-size: 12px; font-weight: 300;
+      line-height: 1.7; color: var(--gray);
+    }
+
+    /* ===== HOME: TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px; font-weight: 300;
+      color: var(--gold-pale); line-height: 0.5;
+      margin-bottom: 20px;
+    }
+
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 400;
+      font-style: italic;
+      line-height: 1.7; color: var(--charcoal);
+      margin-bottom: 28px;
+    }
+
+    .testi-author {
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%; overflow: hidden;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; color: var(--white);
+    }
+
+    .testi-info h5 {
+      font-size: 13px; font-weight: 600;
+      color: var(--charcoal); letter-spacing: 1px;
+    }
+
+    .testi-info span {
+      font-size: 11px; color: var(--gold);
+      font-weight: 400;
+    }
+
+    .testi-stars {
+      margin-top: 6px; display: flex; gap: 3px;
+    }
+
+    .testi-stars svg {
+      width: 12px; height: 12px; fill: var(--gold);
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: var(--green);
+      padding: 100px 5%;
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=60') center/cover;
+      opacity: 0.06;
+    }
+
+    .cta-section .section-tag { justify-content: center; }
+
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4.5vw, 64px);
+      font-weight: 300; color: var(--white);
+      margin: 16px 0 24px;
+    }
+
+    .cta-section h2 em { font-style: italic; color: var(--gold-light); }
+
+    .cta-section p {
+      font-size: 15px; font-weight: 300;
+      color: rgba(255,255,255,0.7); max-width: 520px;
+      margin: 0 auto 40px; line-height: 1.8;
+    }
+
+    .cta-btns {
+      display: flex; justify-content: center;
+      align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+
+    /* ===== SERVICES PAGE ===== */
+    .services-hero {
+      height: 420px;
+      background: url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1600&q=85') center/cover;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+
+    .page-hero {
+      height: 420px;
+      background-size: cover; background-position: center;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(27,61,47,0.80) 0%, rgba(27,61,47,0.55) 100%);
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 2;
+    }
+
+    .page-hero-content .section-tag { justify-content: center; }
+
+    .page-hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 300; color: var(--white);
+      margin-top: 12px;
+    }
+
+    .page-hero-content h1 em { font-style: italic; color: var(--gold-light); }
+
+    .page-hero-content p {
+      font-size: 14px; font-weight: 300;
+      color: rgba(255,255,255,0.75); margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .services-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .service-full-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .service-full-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .service-full-card img {
+      width: 100%; height: 220px; object-fit: cover;
+    }
+
+    .service-full-card-body {
+      padding: 32px 28px;
+    }
+
+    .service-full-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 12px;
+    }
+
+    .service-full-card p {
+      font-size: 13px; font-weight: 300;
+      line-height: 1.8; color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .service-tag-list {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+
+    .service-tag-list span {
+      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--green);
+      border: 1px solid rgba(27,61,47,0.2);
+      padding: 5px 12px;
+    }
+
+    /* ===== ABOUT PAGE ===== */
+    .about-story {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+
+    .about-story img {
+      width: 100%; height: 520px; object-fit: cover;
+    }
+
+    .about-story-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 400; line-height: 1.2;
+      color: var(--charcoal); margin-bottom: 24px;
+    }
+
+    .about-story-content h2 em { font-style: italic; color: var(--green); }
+
+    .about-story-content p {
+      font-size: 14px; font-weight: 300;
+      line-height: 1.9; color: var(--gray);
+      margin-bottom: 16px;
+    }
+
+    .about-values {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .value-card {
+      padding: 40px 28px;
+      background: var(--white);
+      text-align: center;
+      border-top: 3px solid var(--gold);
+    }
+
+    .value-card .icon {
+      width: 56px; height: 56px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .value-card .icon svg { width: 26px; height: 26px; fill: var(--gold); }
+
+    .value-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 10px;
+    }
+
+    .value-card p {
+      font-size: 13px; font-weight: 300;
+      line-height: 1.7; color: var(--gray);
+    }
+
+    .team-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-card img {
+      width: 100%; height: 320px;
+      object-fit: cover; margin-bottom: 20px;
+    }
+
+    .team-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .team-card span {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ===== CATALOGUE PAGE ===== */
+    .catalogue-filter {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--white); color: var(--charcoal);
+      border: 1.5px solid var(--ivory-dark);
+      cursor: pointer; transition: all 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--green); color: var(--white);
+      border-color: var(--green);
+    }
+
+    .catalogue-main-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
+
+    .product-img {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .product-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .product-img img { transform: scale(1.05); }
+
+    .product-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--gold); color: var(--white);
+      font-size: 9px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: 5px 12px;
+    }
+
+    .product-body { padding: 24px; }
+
+    .product-body h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 6px;
+    }
+
+    .product-body p {
+      font-size: 12px; font-weight: 300;
+      line-height: 1.7; color: var(--gray); margin-bottom: 16px;
+    }
+
+    .product-body .inquire-btn {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--green);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 3px; cursor: pointer;
+      background: none; border-top: none; border-left: none; border-right: none;
+      transition: color 0.3s;
+    }
+
+    .product-body .inquire-btn:hover { color: var(--gold); }
+
+    /* ===== GALLERY PAGE ===== */
+    .gallery-masonry {
+      columns: 3; gap: 20px;
+    }
+
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 20px;
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%; display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(27,61,47,0.7);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    .gallery-item-overlay svg { width: 40px; height: 40px; fill: white; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92);
+      align-items: center; justify-content: center;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw; max-height: 88vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed; top: 24px; right: 32px;
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.1);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 24px;
+    }
+
+    /* ===== CONTACT PAGE ===== */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px; font-weight: 400;
+      color: var(--charcoal); margin-bottom: 24px;
+    }
+
+    .contact-info h2 em { font-style: italic; color: var(--green); }
+
+    .contact-info p {
+      font-size: 14px; font-weight: 300;
+      line-height: 1.8; color: var(--gray); margin-bottom: 36px;
+    }
+
+    .contact-detail {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .contact-detail-icon {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      background: var(--gold-pale);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .contact-detail-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+
+    .contact-detail h5 {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .contact-detail p {
+      font-size: 13px; color: var(--charcoal);
+      font-weight: 400; line-height: 1.6; margin: 0;
+    }
+
+    .contact-detail a {
+      color: var(--charcoal); text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-detail a:hover { color: var(--gold); }
+
+    .hours-table {
+      width: 100%; border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .hours-table tr td {
+      padding: 6px 0; font-size: 13px;
+      color: var(--gray); font-weight: 300;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .hours-table tr td:first-child {
+      font-weight: 500; color: var(--charcoal); width: 110px;
+    }
+
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .contact-form-wrap {
+      background: var(--white);
+      padding: 48px 40px;
+    }
+
+    .contact-form-wrap h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 400;
+      color: var(--charcoal); margin-bottom: 32px;
+    }
+
+    .form-group { margin-bottom: 22px; }
+
+    .form-group label {
+      display: block; font-size: 10px;
+      font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 14px 16px;
+      border: 1.5px solid var(--ivory-dark);
+      background: var(--ivory);
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px; font-weight: 400;
+      color: var(--charcoal);
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: var(--white);
+    }
+
+    .form-group textarea { height: 120px; resize: vertical; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .map-wrap {
+      margin-top: 80px;
+      height: 420px; position: relative;
+    }
+
+    .map-wrap iframe {
+      width: 100%; height: 100%;
+      border: none; filter: grayscale(0.2) contrast(1.05);
+    }
+
+    /* ===== TESTIMONIALS PAGE ===== */
+    .testimonials-full-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .testi-full-card {
+      background: var(--white);
+      padding: 44px 40px;
+    }
+
+    .testi-full-card .stars {
+      display: flex; gap: 4px; margin-bottom: 20px;
+    }
+
+    .testi-full-card .stars svg {
+      width: 16px; height: 16px; fill: var(--gold);
+    }
+
+    .testi-full-card blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-style: italic;
+      color: var(--charcoal); line-height: 1.65;
+      margin-bottom: 28px;
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+    }
+
+    .testi-full-card .author-wrap {
+      display: flex; gap: 14px; align-items: center;
+    }
+
+    .author-avatar-lg {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 400; color: var(--white);
+    }
+
+    .author-info h5 {
+      font-size: 14px; font-weight: 600; color: var(--charcoal);
+    }
+
+    .author-info span {
+      font-size: 12px; color: var(--gold); font-weight: 400;
+    }
+
+    /* ===== PROCESS PAGE ===== */
+    .process-timeline {
+      position: relative;
+      padding-left: 80px;
+    }
+
+    .process-timeline::before {
+      content: ''; position: absolute;
+      left: 28px; top: 24px; bottom: 24px;
+      width: 1px; background: var(--gold-pale);
+    }
+
+    .process-step {
+      position: relative;
+      margin-bottom: 60px;
+      padding: 40px 44px;
+      background: var(--white);
+    }
+
+    .process-step-num {
+      position: absolute;
+      left: -72px; top: 40px;
+      width: 56px; height: 56px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 400;
+      color: var(--white);
+    }
+
+    .process-step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 12px;
+    }
+
+    .process-step p {
+      font-size: 14px; font-weight: 300;
+      line-height: 1.8; color: var(--gray);
+    }
+
+    .process-step .step-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 20px;
+    }
+
+    .process-step .step-tags span {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold-pale);
+      padding: 5px 14px;
+    }
+
+    .process-img-side {
+      position: sticky; top: 100px;
+      height: 480px;
+    }
+
+    .process-img-side img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .process-layout {
+      display: grid; grid-template-columns: 1fr 360px;
+      gap: 60px;
+    }
+
+    /* ===== FAQ PAGE ===== */
+    .faq-item {
+      border-bottom: 1px solid var(--ivory-dark);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 500;
+      color: var(--charcoal);
+      gap: 20px;
+    }
+
+    .faq-question:hover { color: var(--green); }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: var(--gold-pale);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s;
+    }
+
+    .faq-icon svg { width: 16px; height: 16px; fill: var(--gold); }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); }
+    .faq-item.open .faq-icon svg { fill: white; }
+
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 0 28px 0;
+      font-size: 14px; font-weight: 300;
+      line-height: 1.8; color: var(--gray);
+    }
+
+    .faq-item.open .faq-answer { max-height: 300px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green);
+      padding: 80px 5% 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand .nav-logo-main { color: var(--white); }
+
+    .footer-about {
+      font-size: 13px; font-weight: 300;
+      line-height: 1.8; color: rgba(255,255,255,0.6);
+      margin: 16px 0 28px;
+    }
+
+    .footer-social {
+      display: flex; gap: 10px;
+    }
+
+    .footer-social a {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .footer-social a:hover { background: var(--gold); }
+
+    .footer-social a svg { width: 16px; height: 16px; fill: var(--white); }
+
+    .footer-col h5 {
+      font-size: 11px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-links li a {
+      font-size: 13px; font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none; cursor: pointer;
+      transition: color 0.3s; display: flex; align-items: center; gap: 8px;
+    }
+
+    .footer-links li a:hover { color: var(--gold-light); }
+
+    .footer-links li a::before {
+      content: ''; width: 6px; height: 1px;
+      background: var(--gold); flex-shrink: 0;
+    }
+
+    .footer-address {
+      font-size: 13px; font-weight: 300;
+      line-height: 1.8; color: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+    }
+
+    .footer-contact-item {
+      display: flex; gap: 12px; align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .footer-contact-item svg { width: 16px; height: 16px; fill: var(--gold); flex-shrink: 0; }
+
+    .footer-contact-item a {
+      font-size: 13px; font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none; transition: color 0.3s;
+    }
+
+    .footer-contact-item a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 12px; color: rgba(255,255,255,0.4);
+      font-weight: 300;
+    }
+
+    .footer-bottom a {
+      color: var(--gold-light); text-decoration: none;
+    }
+
+    .gmb-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.7) !important;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      margin-top: 16px; display: flex; width: fit-content;
+    }
+
+    .gmb-link:hover { background: var(--gold); color: var(--white) !important; }
+
+    .gmb-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav {
+      display: none; position: fixed;
+      top: 0; left: 0; width: 100%; height: 100vh;
+      background: var(--green); z-index: 998;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 28px;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 300;
+      color: var(--white); text-decoration: none;
+      cursor: pointer; transition: color 0.3s;
+    }
+
+    .mobile-nav a:hover { color: var(--gold-light); }
+
+    .mobile-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: none;
+      color: var(--white); font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      width: 60px; height: 1.5px;
+      background: var(--gold);
+      margin: 24px 0;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .catalogue-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+      .why-image-accent { display: none; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid::before { display: none; }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-full-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-story { grid-template-columns: 1fr; gap: 40px; }
+      .about-values { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .catalogue-main-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-masonry { columns: 2; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .testimonials-full-grid { grid-template-columns: 1fr; }
+      .process-layout { grid-template-columns: 1fr; }
+      .process-img-side { display: none; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: 44px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .services-grid { grid-template-columns: 1fr; }
+      .catalogue-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .services-full-grid { grid-template-columns: 1fr; }
+      .about-values { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .catalogue-main-grid { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 2; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .process-timeline { padding-left: 48px; }
+      .process-timeline::before { left: 20px; }
+      .process-step-num { left: -44px; width: 40px; height: 40px; font-size: 18px; }
+    }
+
+    @media (max-width: 480px) {
+      .catalogue-grid { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    <span class="nav-logo-main">FORMA</span>
+    <span class="nav-logo-sub">Designer Furniture & Interiors</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('catalogue')" id="nav-catalogue">Catalogue</a></li>
+    <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+    <li><a onclick="showPage('testimonials')" id="nav-testimonials">Testimonials</a></li>
+    <li><a onclick="showPage('process')" id="nav-process">Our Process</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="toggleMobileNav()">✕</button>
+  <a onclick="showPage('home');toggleMobileNav()">Home</a>
+  <a onclick="showPage('services');toggleMobileNav()">Services</a>
+  <a onclick="showPage('about');toggleMobileNav()">About</a>
+  <a onclick="showPage('catalogue');toggleMobileNav()">Catalogue</a>
+  <a onclick="showPage('gallery');toggleMobileNav()">Gallery</a>
+  <a onclick="showPage('testimonials');toggleMobileNav()">Testimonials</a>
+  <a onclick="showPage('process');toggleMobileNav()">Our Process</a>
+  <a onclick="showPage('contact');toggleMobileNav()">Contact</a>
+</div>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="floating-btns">
+  <a href="https://wa.me/919821432122?text=Hello%20FORMA!%20I%20am%20interested%20in%20your%20furniture%20and%20interiors.%20Please%20share%20more%20details." target="_blank" class="float-btn float-whatsapp" title="WhatsApp Us">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+  <a href="tel:+919821432122" class="float-btn float-call" title="Call Us">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ===== PAGE 1: HOME ===== -->
+<section id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Luxury Furniture & Interiors · Mumbai</div>
+      <h1>Where Spaces<br/>Become <em>Stories</em></h1>
+      <p>Crafting exceptional living spaces with bespoke furniture and curated interior design that reflects your unique personality and lifestyle.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('catalogue')">Explore Catalogue</button>
+        <button class="btn-outline" onclick="showPage('contact')">Book Consultation</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-item reveal">
+      <div class="stat-num">12<sup>+</sup></div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">850<sup>+</sup></div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">200<sup>+</sup></div>
+      <div class="stat-label">Unique Designs</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">98<sup>%</sup></div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+  </div>
+
+  <!-- Services Preview -->
+  <div class="section">
+    <div class="section-header reveal">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Crafted for<br/><em>Every Space</em></h2>
+      <p class="section-subtitle">From a single statement piece to a complete interior transformation — we bring precision and artistry to every project.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" onclick="showPage('services')">
+        <div class="service-num">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 10V7c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v3c0 1.1.9 1.99 2 2v5h16v-5c1.1-.01 2-.9 2-2zm-2-3v3H4V7h14zM6 19H4v-2h2v2zm4 0H8v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+        </div>
+        <h3>Custom Furniture</h3>
+        <p>Bespoke pieces designed and crafted to your exact specifications — from sofas and beds to dining sets and wardrobes.</p>
+      </div>
+      <div class="service-card reveal" onclick="showPage('services')">
+        <div class="service-num">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 13h1v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h1c.55 0 1-.45 1-1s-.45-1-1-1L3 11c-.55 0-1 .45-1 1s.45 1 1 1zm7 7v-4h4v4h-4zm-3-7h12v7h-3v-5H8v5H5v-7z"/></svg>
+        </div>
+        <h3>Interior Design</h3>
+        <p>Complete interior design solutions for homes, apartments, offices and commercial spaces — turning your vision into reality.</p>
+      </div>
+      <div class="service-card reveal" onclick="showPage('services')">
+        <div class="service-num">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/></svg>
+        </div>
+        <h3>Space Planning</h3>
+        <p>Expert space planning and layout design to maximise functionality while maintaining the aesthetic flow of your interiors.</p>
+      </div>
+      <div class="service-card reveal" onclick="showPage('services')">
+        <div class="service-num">04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.71C6.38 19.41 7.21 17.94 8.31 16.87C8.1 17.24 8 17.61 8 18C8 19.1 8.9 20 10 20C11.1 20 12 19.1 12 18C12 16.61 10.83 15.5 9.45 15.5C9.75 15.5 10.06 15.55 10.36 15.66C11.07 14.24 12.5 13.25 14.17 13.04L14.86 13C15.71 13 16.5 13.38 17.1 14.03L17.25 14.2C17.74 14.77 18 15.5 18 16.25C18 17.78 16.78 19 15.25 19H14V21H15.25C17.87 21 20 18.87 20 16.25C20 14.9 19.45 13.67 18.55 12.77C17.65 11.88 16.41 11.33 15.05 11.27C14.83 11.26 14.62 11.28 14.4 11.3C13.52 9.63 12.03 8.31 10.22 7.62L17 8Z"/></svg>
+        </div>
+        <h3>Modular Kitchens</h3>
+        <p>Functional, elegant modular kitchen designs that combine clever storage with premium materials and finishes.</p>
+      </div>
+      <div class="service-card reveal" onclick="showPage('services')">
+        <div class="service-num">05</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 6.5c0-2.49-2.01-4.5-4.5-4.5S12 4.01 12 6.5c0 2.33 1.76 4.24 4 4.46V21h1v-10.04c2.24-.22 4-2.13 4-4.46zM7 3L4 9h2v9c0 1.1.9 2 2 2s2-.9 2-2V9h2L9 3H7z"/></svg>
+        </div>
+        <h3>Lighting Design</h3>
+        <p>Curated lighting solutions that set the right ambiance — from ambient illumination to statement pendant fixtures.</p>
+      </div>
+      <div class="service-card reveal" onclick="showPage('services')">
+        <div class="service-num">06</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Turnkey Projects</h3>
+        <p>End-to-end project management from design concept to final installation — delivered on time, within budget.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Catalogue -->
+  <div class="section section-alt">
+    <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="section-tag">Our Collection</div>
+        <h2 class="section-title">Featured<br/><em>Catalogue</em></h2>
+      </div>
+      <button class="btn-green" onclick="showPage('catalogue')">View Full Catalogue</button>
+    </div>
+    <div class="catalogue-grid">
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Sofas & Seating" loading="lazy"/>
+        <div class="cat-overlay">
+          <h4>Sofas & Seating</h4>
+          <span>View Collection</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Bedroom" loading="lazy"/>
+        <div class="cat-overlay">
+          <h4>Bedroom Sets</h4>
+          <span>View Collection</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=600&q=80" alt="Dining" loading="lazy"/>
+        <div class="cat-overlay">
+          <h4>Dining Furniture</h4>
+          <span>View Collection</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="Office" loading="lazy"/>
+        <div class="cat-overlay">
+          <h4>Office & Study</h4>
+          <span>View Collection</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Us -->
+  <div class="section">
+    <div class="why-grid">
+      <div class="why-image reveal">
+        <div class="why-exp-badge">
+          <span class="num">12</span>
+          <span class="label">Years of Craft</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=85" alt="Artisan Craftsmanship" loading="lazy"/>
+        <div class="why-image-accent"></div>
+      </div>
+      <div>
+        <div class="section-tag">Why Choose FORMA</div>
+        <h2 class="section-title" style="margin-bottom:12px;">Artistry in<br/><em>Every Detail</em></h2>
+        <p class="section-subtitle">We believe that exceptional spaces are born from a perfect marriage of design vision and master craftsmanship.</p>
+        <div class="why-points">
+          <div class="why-point reveal">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div>
+              <h4>Premium Materials Only</h4>
+              <p>We source only the finest solid woods, premium upholstery fabrics, and high-grade hardware for every piece we craft.</p>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div>
+              <h4>100% Customisable</h4>
+              <p>Every dimension, material, finish, and colour can be tailored to your exact requirements and preferences.</p>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div>
+              <h4>Timely Delivery, Always</h4>
+              <p>We commit to realistic timelines and honour them — our 850+ project track record stands as testament to this.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Steps -->
+  <div class="section section-alt">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 64px;">
+      <div class="section-tag" style="justify-content:center;">How We Work</div>
+      <h2 class="section-title">Our <em>Design Process</em></h2>
+      <p class="section-subtitle" style="margin:0 auto;">A seamless journey from your first consultation to the day we hand over your dream space.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item reveal">
+        <div class="step-num">01</div>
+        <h4>Consultation</h4>
+        <p>We listen, understand your vision, lifestyle, and budget before anything else.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-num">02</div>
+        <h4>Design Concept</h4>
+        <p>Our designers present mood boards, 3D layouts, and material palettes for your approval.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-num">03</div>
+        <h4>Crafting</h4>
+        <p>Skilled artisans bring the approved designs to life with premium materials and meticulous care.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-num">04</div>
+        <h4>Installation</h4>
+        <p>Our team handles flawless installation and final styling, delivering your space with pride.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Preview -->
+  <div class="section">
+    <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="section-tag">Client Stories</div>
+        <h2 class="section-title">What Our<br/><em>Clients Say</em></h2>
+      </div>
+      <button class="btn-green" onclick="showPage('testimonials')">All Reviews</button>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">FORMA transformed our apartment beyond our imagination. The custom sofa set is simply exquisite — the quality is extraordinary.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div class="testi-info">
+            <h5>Priya Sharma</h5>
+            <span>Bandra, Mumbai</span>
+            <div class="testi-stars">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">The modular kitchen they designed for us is both stunning and practical. Our entire family is in love with the new look. Highly recommended!</div>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div class="testi-info">
+            <h5>Rahul Mehta</h5>
+            <span>Andheri, Mumbai</span>
+            <div class="testi-stars">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Professional, creative, and absolutely punctual. FORMA delivered our office interior on time and it's now the most admired space in the building.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">N</div>
+          <div class="testi-info">
+            <h5>Neha Kapoor</h5>
+            <span>Juhu, Mumbai</span>
+            <div class="testi-stars">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag" style="justify-content:center;color:var(--gold-light);">
+        <span style="color:var(--gold-light);">Ready to Begin?</span>
+      </div>
+      <h2>Let's Create Your<br/><em>Dream Space</em></h2>
+      <p>Visit our showroom in Santacruz (West), Mumbai, or reach out online. Your perfect interior awaits.</p>
+      <div class="cta-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Get in Touch</button>
+        <a href="https://wa.me/919821432122?text=Hello%20FORMA!%20I'd%20like%20to%20book%20a%20consultation." target="_blank" class="btn-outline" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#25D366;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== PAGE 2: SERVICES ===== -->
+<section id="page-services" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">What We Offer</div>
+      <h1>Our <em>Services</em></h1>
+      <p>Comprehensive design and furniture solutions for every space</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 64px;">
+      <div class="section-tag" style="justify-content:center;">Services</div>
+      <h2 class="section-title">Everything You Need<br/><em>Under One Roof</em></h2>
+      <p class="section-subtitle" style="margin:0 auto;">From concept to completion, FORMA offers a full spectrum of design and furniture services in Mumbai.</p>
+    </div>
+    <div class="services-full-grid">
+      <div class="service-full-card reveal">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80" alt="Custom Furniture"/>
+        <div class="service-full-card-body">
+          <h3>Custom Furniture Design</h3>
+          <p>Every FORMA piece is designed from scratch to complement your space. From sumptuous sofas to statement dining tables — we build furniture that becomes heirloom-quality over time.</p>
+          <div class="service-tag-list">
+            <span>Sofas</span><span>Beds</span><span>Wardrobes</span><span>Dining Sets</span><span>Coffee Tables</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-full-card reveal">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=700&q=80" alt="Interior Design"/>
+        <div class="service-full-card-body">
+          <h3>Interior Design & Décor</h3>
+          <p>Our in-house interior designers work closely with you to develop a coherent aesthetic vision for your home or office — from colour palettes and material selection to decorative styling.</p>
+          <div class="service-tag-list">
+            <span>Residential</span><span>Commercial</span><span>Styling</span><span>3D Visualisation</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-full-card reveal">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Modular Kitchen"/>
+        <div class="service-full-card-body">
+          <h3>Modular Kitchens</h3>
+          <p>Intelligent modular kitchen systems that combine innovative storage solutions with beautiful aesthetics — customised for the Indian cooking style and lifestyle.</p>
+          <div class="service-tag-list">
+            <span>L-Shape</span><span>Parallel</span><span>Island</span><span>U-Shape</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-full-card reveal">
+        <img src="https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?w=700&q=80" alt="Bedroom Design"/>
+        <div class="service-full-card-body">
+          <h3>Bedroom & Wardrobe Systems</h3>
+          <p>Sophisticated bedroom furniture and custom wardrobe solutions that maximise your space while reflecting your personal style and storage needs.</p>
+          <div class="service-tag-list">
+            <span>Sliding</span><span>Hinged</span><span>Walk-in</span><span>Storage Beds</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-full-card reveal">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=700&q=80" alt="Office Design"/>
+        <div class="service-full-card-body">
+          <h3>Office & Commercial Interiors</h3>
+          <p>Thoughtfully designed workspaces that inspire productivity and impress clients. We handle everything from executive furniture to collaborative workstations.</p>
+          <div class="service-tag-list">
+            <span>Workstations</span><span>Cabins</span><span>Reception</span><span>Conference</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-full-card reveal">
+        <img src="https://images.unsplash.com/photo-1558442074-3c19857bc1dc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VHVybmtleSUyMEludGVyaW9yJTIwUHJvamVjdHN8ZW58MHx8MHx8fDA%3D" alt="Turnkey Projects"/>
+        <div class="service-full-card-body">
+          <h3>Turnkey Interior Projects</h3>
+          <p>Complete end-to-end project delivery — from the first sketch to the final nail. One point of contact, zero stress, and a beautifully finished space on time.</p>
+          <div class="service-tag-list">
+            <span>Project Management</span><span>Procurement</span><span>Installation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div style="position:relative;z-index:2;">
+      <div class="section-tag" style="justify-content:center;"><span style="color:var(--gold-light);">Get Started</span></div>
+      <h2>Interested in Our<br/><em>Services?</em></h2>
+      <p>Reach out to us and we'll set up a free consultation at our Santacruz showroom or at your site.</p>
+      <div class="cta-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Book Free Consultation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 3: ABOUT ===== -->
+<section id="page-about" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">Our Story</div>
+      <h1>About <em>FORMA</em></h1>
+      <p>Designing extraordinary spaces since 2012 — Mumbai's trusted furniture & interior partner</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="about-story">
+      <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=85" alt="FORMA Showroom" class="reveal"/>
+      <div class="reveal">
+        <div class="section-tag">Who We Are</div>
+        <h2 class="about-story-content" style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:400;color:var(--charcoal);margin-bottom:24px;line-height:1.25;">Crafting <em style="font-style:italic;color:var(--green);">Beautiful Spaces</em> in the Heart of Mumbai</h2>
+        <p style="font-size:14px;font-weight:300;line-height:1.9;color:var(--gray);margin-bottom:14px;">Founded in Santacruz (West), Mumbai, FORMA was born from a passionate belief that every home and office deserves to be a sanctuary of beauty and functionality. Since 2012, we have been Mumbai's trusted partner for designer furniture and interior solutions.</p>
+        <p style="font-size:14px;font-weight:300;line-height:1.9;color:var(--gray);margin-bottom:14px;">What began as a small boutique studio has grown into a full-service design house with a dedicated team of designers, craftsmen, and project managers — all united by a shared obsession with quality and creativity.</p>
+        <p style="font-size:14px;font-weight:300;line-height:1.9;color:var(--gray);margin-bottom:32px;">Today, FORMA has delivered over 850 projects across Mumbai — from luxury apartments in Bandra to corporate offices in BKC — each one crafted with the same care, precision, and passion as the first.</p>
+        <button class="btn-green" onclick="showPage('contact')">Visit Our Showroom</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 60px;">
+      <div class="section-tag" style="justify-content:center;">Our Values</div>
+      <h2 class="section-title">What We<br/><em>Stand For</em></h2>
+    </div>
+    <div class="about-values">
+      <div class="value-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <h4>Uncompromising Quality</h4>
+        <p>We use only the finest materials and employ skilled craftspeople who take genuine pride in their work.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+        <h4>Honest Transparency</h4>
+        <p>Clear communication, realistic timelines, and no hidden costs — we believe business is built on trust.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm1 18.93V20h-2v1.93C7.06 21.48 4.52 18.94 4.07 16H6v-2H4.07C4.52 9.06 7.06 6.52 10 6.07V8h2V6.07c2.94.45 5.48 2.99 5.93 5.93H16v2h1.93c-.45 2.94-2.99 5.48-5.93 5.93z"/></svg></div>
+        <h4>Client-First Always</h4>
+        <p>Your satisfaction is our ultimate metric. We listen, adapt, and refine until the result is perfect.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 60px;">
+      <div class="section-tag" style="justify-content:center;">Meet The Team</div>
+      <h2 class="section-title">The Creative<br/><em>Minds Behind FORMA</em></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Principal Designer"/>
+        <h4>Arjun Malhotra</h4>
+        <span>Founder & Principal Designer</span>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Lead Interior Designer"/>
+        <h4>Shreya Nair</h4>
+        <span>Lead Interior Designer</span>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Project Manager"/>
+        <h4>Vikram Desai</h4>
+        <span>Senior Project Manager</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 4: CATALOGUE ===== -->
+<section id="page-catalogue" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">Our Collection</div>
+      <h1>Furniture <em>Catalogue</em></h1>
+      <p>Explore our curated collection of designer furniture pieces</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="catalogue-filter reveal">
+      <button class="filter-btn active" onclick="filterCatalogue('all', this)">All Pieces</button>
+      <button class="filter-btn" onclick="filterCatalogue('living', this)">Living Room</button>
+      <button class="filter-btn" onclick="filterCatalogue('bedroom', this)">Bedroom</button>
+      <button class="filter-btn" onclick="filterCatalogue('dining', this)">Dining</button>
+      <button class="filter-btn" onclick="filterCatalogue('office', this)">Office</button>
+      <button class="filter-btn" onclick="filterCatalogue('storage', this)">Storage</button>
+    </div>
+
+    <div class="catalogue-main-grid" id="catalogueGrid">
+      <div class="product-card" data-cat="living">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Elegance Sofa"/>
+          <div class="product-badge">Bestseller</div>
+        </div>
+        <div class="product-body">
+          <h4>Elegance 3-Seat Sofa</h4>
+          <p>Premium velvet upholstery with solid teak wood frame. Available in 12 fabric options.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Elegance 3-Seat Sofa')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="bedroom">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Serenity Bed"/>
+        </div>
+        <div class="product-body">
+          <h4>Serenity King Bed</h4>
+          <p>Upholstered headboard with storage drawers. Engineered wood with laminate finish.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Serenity King Bed')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="dining">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=600&q=80" alt="Solstice Dining"/>
+          <div class="product-badge">New Arrival</div>
+        </div>
+        <div class="product-body">
+          <h4>Solstice Dining Set (6-Seater)</h4>
+          <p>Solid acacia wood dining table with matching upholstered chairs. Seats 6 comfortably.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Solstice Dining Set 6-Seater')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="office">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="Executive Desk"/>
+        </div>
+        <div class="product-body">
+          <h4>Executive Study Desk</h4>
+          <p>L-shaped executive desk with built-in cable management and storage. Available in 4 finishes.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Executive Study Desk')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="living">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8RGVjb3J8ZW58MHx8MHx8fDA%3D" alt="Accent Chair"/>
+        </div>
+        <div class="product-body">
+          <h4>Contour Accent Chair</h4>
+          <p>Mid-century inspired lounge chair with solid walnut legs and premium boucle fabric.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Contour Accent Chair')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="storage">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Wardrobe"/>
+          <div class="product-badge">Custom</div>
+        </div>
+        <div class="product-body">
+          <h4>Slide & Glide Wardrobe</h4>
+          <p>Full-height sliding door wardrobe with mirrored panels and internal organiser system.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Slide and Glide Wardrobe')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="living">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?w=600&q=80" alt="TV Unit"/>
+        </div>
+        <div class="product-body">
+          <h4>Horizon TV & Media Unit</h4>
+          <p>Wall-mounted floating media console with integrated LED backlighting and concealed storage.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Horizon TV and Media Unit')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="bedroom">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=80" alt="Dressing Table"/>
+        </div>
+        <div class="product-body">
+          <h4>Lumière Dressing Table</h4>
+          <p>Hollywood-style vanity mirror with integrated LED lighting and generous storage drawers.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Lumiere Dressing Table')">Inquire Now →</button>
+        </div>
+      </div>
+      <div class="product-card" data-cat="dining">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80" alt="Bar Cabinet"/>
+        </div>
+        <div class="product-body">
+          <h4>Heritage Bar Cabinet</h4>
+          <p>Solid wood bar cabinet with wine rack, glass holders, and brushed brass hardware accents.</p>
+          <button class="inquire-btn" onclick="inquireProduct('Heritage Bar Cabinet')">Inquire Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:60px;" class="reveal">
+      <p style="font-size:14px;color:var(--gray);margin-bottom:24px;">Don't see what you're looking for? We create fully bespoke pieces to your exact requirements.</p>
+      <button class="btn-green" onclick="showPage('contact')">Request Custom Piece</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 5: GALLERY ===== -->
+<section id="page-gallery" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">Our Work</div>
+      <h1>Project <em>Gallery</em></h1>
+      <p>A showcase of our finest interior design and furniture projects across Mumbai</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header reveal" style="text-align:center;max-width:500px;margin:0 auto 56px;">
+      <div class="section-tag" style="justify-content:center;">Portfolio</div>
+      <h2 class="section-title">Our <em>Completed Projects</em></h2>
+    </div>
+
+    <div class="gallery-masonry" id="galleryGrid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=700&q=80" alt="Living Room Project" loading="lazy"/>
+        <div class="gallery-item-overlay">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80" alt="Living Room" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?w=700&q=80" alt="Bedroom Design" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=700&q=80" alt="Dining Area" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Kitchen Design" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=700&q=80" alt="Study Room" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fERlY29yfGVufDB8fDB8fHww" alt="Decor" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=700&q=80" alt="Dining Set" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80" alt="Modern Interior" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=700&q=80" alt="Open Plan" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8RGVjb3J8ZW58MHx8MHx8fDA%3D" alt="Chair Details" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt="Bedroom" loading="lazy"/>
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt=""/>
+  </div>
+</section>
+
+<!-- ===== PAGE 6: CONTACT ===== -->
+<section id="page-contact" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">Get In Touch</div>
+      <h1>Contact <em>Us</em></h1>
+      <p>We'd love to hear about your project — reach out and we'll respond within 24 hours</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-tag">Our Details</div>
+        <h2 class="contact-info" style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:400;color:var(--charcoal);margin-bottom:16px;line-height:1.25;">Let's Start a<br/><em style="font-style:italic;color:var(--green);">Conversation</em></h2>
+        <p style="font-size:14px;font-weight:300;line-height:1.8;color:var(--gray);margin-bottom:36px;">Whether you're planning a complete interior transformation or looking for a single statement piece — we're here to help. Visit our showroom or reach out below.</p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <h5>Showroom Address</h5>
+            <p>F-004, 1st Floor, Swami Vivekanand Rd,<br/>Next to BUS DEPOT, BEST Colony,<br/>Santacruz (West), Mumbai – 400054</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <h5>Phone & WhatsApp</h5>
+            <p><a href="tel:+919821432122">+91 98214 32122</a></p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div>
+            <h5>Opening Hours</h5>
+            <table class="hours-table">
+              <tr><td>Monday – Friday</td><td>11:00 AM – 8:00 PM</td></tr>
+              <tr><td>Saturday</td><td>11:00 AM – 8:30 PM</td></tr>
+              <tr><td>Sunday</td><td>11:00 AM – 8:30 PM</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <a href="https://share.google/DUXdR3f1v7YyvplEf" target="_blank" class="gmb-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          View on Google Maps
+        </a>
+      </div>
+
+      <div class="contact-form-wrap reveal">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm" onsubmit="submitToWhatsApp(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="cf-name" placeholder="Full name" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="cf-phone" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="cf-email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <select id="cf-service">
+              <option value="">Select a service...</option>
+              <option>Custom Furniture Design</option>
+              <option>Interior Design & Décor</option>
+              <option>Modular Kitchen</option>
+              <option>Bedroom & Wardrobe</option>
+              <option>Office & Commercial Interiors</option>
+              <option>Turnkey Project</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea id="cf-message" placeholder="Tell us about your project, space size, budget range, or any specific requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.5!2d72.8353!3d19.0760!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9b888b4e38f%3A0x3e0c6def6e9b7960!2sSwami%20Vivekanand%20Rd%2C%20Santacruz%20West%2C%20Mumbai%2C%20Maharashtra%20400054!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="FORMA Location Map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 7: TESTIMONIALS ===== -->
+<section id="page-testimonials" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">Client Stories</div>
+      <h1>What Our <em>Clients Say</em></h1>
+      <p>Real experiences from real homeowners and businesses across Mumbai</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 64px;">
+      <div class="section-tag" style="justify-content:center;">Testimonials</div>
+      <h2 class="section-title">850+ Happy<br/><em>Clients & Counting</em></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Don't take our word for it — here's what our clients have to say about working with FORMA.</p>
+    </div>
+
+    <div class="testimonials-full-grid">
+      <div class="testi-full-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>FORMA did our complete 3BHK interior in Bandra and the results are breathtaking. They listened to every detail of what we wanted and executed it beautifully. The custom wardrobe they designed solved all our storage problems while looking absolutely stunning.</blockquote>
+        <div class="author-wrap">
+          <div class="author-avatar-lg">P</div>
+          <div class="author-info">
+            <h5>Priya Sharma</h5>
+            <span>Bandra West, Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-full-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>The modular kitchen FORMA installed is a dream come true. They understood our cooking style and designed it perfectly — so much storage, such an elegant look. The hob-to-shelf distance, the pull-out drawers, the lighting — every detail is spot on.</blockquote>
+        <div class="author-wrap">
+          <div class="author-avatar-lg">R</div>
+          <div class="author-info">
+            <h5>Rahul Mehta</h5>
+            <span>Andheri West, Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-full-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>We got our entire office interior done by FORMA — the reception area, workstations, and conference room. Every client who walks in compliments the space. Most importantly, the team was professional, punctual, and stayed within budget. Truly impressive work.</blockquote>
+        <div class="author-wrap">
+          <div class="author-avatar-lg">N</div>
+          <div class="author-info">
+            <h5>Neha Kapoor</h5>
+            <span>Juhu, Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-full-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>I purchased a custom sofa set and dining table from FORMA for my new apartment in Santacruz. The quality is exceptional — the craftsmanship on the dining table legs alone is museum-worthy. And the delivery was ahead of schedule! Will definitely be back for the bedroom furniture.</blockquote>
+        <div class="author-wrap">
+          <div class="author-avatar-lg">A</div>
+          <div class="author-info">
+            <h5>Amit Chavan</h5>
+            <span>Santacruz, Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-full-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>What I loved most about FORMA is how they transformed my small 1BHK in Vile Parle. They made it feel spacious, stylish, and perfectly functional with clever storage hidden everywhere. The team was incredibly patient with my many changes. Worth every rupee!</blockquote>
+        <div class="author-wrap">
+          <div class="author-avatar-lg">S</div>
+          <div class="author-info">
+            <h5>Sonali Joshi</h5>
+            <span>Vile Parle, Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-full-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>I've used three interior designers in Mumbai over the years and FORMA is hands-down the best. The 3D visualisations they shared before starting the work were exactly what got built. Zero surprises, zero disappointments. Just a gorgeous home delivered as promised.</blockquote>
+        <div class="author-wrap">
+          <div class="author-avatar-lg">K</div>
+          <div class="author-info">
+            <h5>Karan Desai</h5>
+            <span>Powai, Mumbai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:60px;" class="reveal">
+      <a href="https://share.google/DUXdR3f1v7YyvplEf" target="_blank" class="btn-green" style="text-decoration:none;display:inline-block;">Read All Reviews on Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 8: OUR PROCESS ===== -->
+<section id="page-process" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=85');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="section-tag" style="justify-content:center;">How We Work</div>
+      <h1>Our <em>Process</em></h1>
+      <p>A transparent, client-centred journey from brief to beautiful</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 80px;">
+      <div class="section-tag" style="justify-content:center;">Step by Step</div>
+      <h2 class="section-title">From Vision<br/>to <em>Reality</em></h2>
+      <p class="section-subtitle" style="margin:0 auto;">We follow a proven 7-step process that ensures every project is delivered to the highest standard — on time and within budget.</p>
+    </div>
+
+    <div class="process-layout">
+      <div class="process-timeline">
+        <div class="process-step reveal">
+          <div class="process-step-num">01</div>
+          <h3>Initial Consultation</h3>
+          <p>We begin with a detailed conversation — in our showroom or at your site — to understand your vision, space requirements, lifestyle needs, and budget expectations. This meeting is always complimentary.</p>
+          <div class="step-tags">
+            <span>Free Consultation</span>
+            <span>Site Visit</span>
+            <span>Budget Discussion</span>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step-num">02</div>
+          <h3>Concept Development</h3>
+          <p>Our design team develops mood boards, material palettes, and a conceptual design direction based on your brief. We present 2–3 distinct concepts for you to choose from or combine.</p>
+          <div class="step-tags">
+            <span>Mood Boards</span>
+            <span>Material Selection</span>
+            <span>Concept Presentation</span>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step-num">03</div>
+          <h3>3D Design & Layout</h3>
+          <p>Once a concept is approved, we prepare detailed 3D visualisations of your space so you can see exactly how it will look before a single screw is turned. Revisions are included until you're 100% satisfied.</p>
+          <div class="step-tags">
+            <span>3D Rendering</span>
+            <span>Space Planning</span>
+            <span>Revisions Included</span>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step-num">04</div>
+          <h3>Quotation & Agreement</h3>
+          <p>We provide a detailed, transparent quotation with itemised costs — no hidden charges. Once agreed, we sign a formal project agreement with clear milestones, timelines, and payment schedules.</p>
+          <div class="step-tags">
+            <span>Transparent Pricing</span>
+            <span>Formal Agreement</span>
+            <span>No Hidden Costs</span>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step-num">05</div>
+          <h3>Material Procurement</h3>
+          <p>We source all materials, finishes, hardware, and fittings from our trusted suppliers — ensuring premium quality at every point. You are kept informed of all procurement decisions.</p>
+          <div class="step-tags">
+            <span>Trusted Suppliers</span>
+            <span>Quality Assurance</span>
+            <span>Client Updates</span>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step-num">06</div>
+          <h3>Manufacturing & Execution</h3>
+          <p>Our skilled craftsmen begin manufacturing custom furniture and executing site work. Our project manager provides regular updates with photos so you're never in the dark about progress.</p>
+          <div class="step-tags">
+            <span>Skilled Craftsmen</span>
+            <span>Progress Updates</span>
+            <span>Quality Checks</span>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step-num">07</div>
+          <h3>Installation & Handover</h3>
+          <p>Our installation team works efficiently and cleanly. We complete final styling and a thorough quality walkthrough with you before handing over your transformed space with pride.</p>
+          <div class="step-tags">
+            <span>Professional Installation</span>
+            <span>Final Styling</span>
+            <span>After-Sales Support</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-img-side">
+        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=85" alt="FORMA Process"/>
+      </div>
+    </div>
+
+    <div style="background:var(--green);padding:60px;text-align:center;margin-top:80px;" class="reveal">
+      <div class="section-tag" style="justify-content:center;"><span style="color:var(--gold-light);">Ready?</span></div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--white);margin:12px 0 16px;">Let's Begin Your<br/><em style="font-style:italic;color:var(--gold-light);">Project Today</em></h2>
+      <p style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.7);max-width:480px;margin:0 auto 32px;line-height:1.8;">Step 1 is just a conversation. Reach out and we'll arrange a free consultation at our Santacruz showroom or your site.</p>
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showPage('contact')">Book Consultation</button>
+        <a href="https://wa.me/919821432122?text=Hello%20FORMA!%20I%20want%20to%20discuss%20a%20project." target="_blank" class="btn-outline" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#25D366;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer;">
+        <span class="nav-logo-main">FORMA</span>
+        <span class="nav-logo-sub" style="color:var(--gold-light);">Designer Furniture & Interiors</span>
+      </div>
+      <p class="footer-about">Mumbai's trusted destination for designer furniture and premium interior solutions since 2012. Crafting spaces that tell your story — one beautiful detail at a time.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/919821432122" target="_blank" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://share.google/DUXdR3f1v7YyvplEf" target="_blank" title="Google Business">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('services')">Services</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('catalogue')">Catalogue</a></li>
+        <li><a onclick="showPage('gallery')">Gallery</a></li>
+        <li><a onclick="showPage('testimonials')">Testimonials</a></li>
+        <li><a onclick="showPage('process')">Our Process</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Our Services</h5>
+      <ul class="footer-links">
+        <li><a onclick="showPage('services')">Custom Furniture</a></li>
+        <li><a onclick="showPage('services')">Interior Design</a></li>
+        <li><a onclick="showPage('services')">Modular Kitchens</a></li>
+        <li><a onclick="showPage('services')">Bedroom & Wardrobes</a></li>
+        <li><a onclick="showPage('services')">Office Interiors</a></li>
+        <li><a onclick="showPage('services')">Turnkey Projects</a></li>
+        <li><a onclick="showPage('services')">Lighting Design</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Find Us</h5>
+      <p class="footer-address">F-004, 1st Floor, Swami Vivekanand Rd, Next to BUS DEPOT, BEST Colony, Santacruz (West), Mumbai – 400054</p>
+
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <a href="tel:+919821432122">+91 98214 32122</a>
+      </div>
+
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        <span style="font-size:12px;color:rgba(255,255,255,0.55);">Mon–Fri: 11AM–8PM<br/>Sat–Sun: 11AM–8:30PM</span>
+      </div>
+
+      <a href="https://share.google/DUXdR3f1v7YyvplEf" target="_blank" class="gmb-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 FORMA Designer Furniture & Interiors. All rights reserved. Mumbai, Maharashtra.</p>
+    <p>Crafted with ♥ in <a href="https://share.google/DUXdR3f1v7YyvplEf" target="_blank">Santacruz (West), Mumbai</a></p>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Page navigation
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    const navEl = document.getElementById('nav-' + pageId);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(initReveal, 100);
+  }
+
+  // Scroll-based nav shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // Reveal on scroll
+  function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.page.active .reveal').forEach(el => {
+      if (!el.classList.contains('visible')) observer.observe(el);
+    });
+  }
+
+  // Catalogue filter
+  function filterCatalogue(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (category === 'all' || card.dataset.cat === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Gallery lightbox
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const src = item.querySelector('img').src;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  // WhatsApp form submission
+  function submitToWhatsApp(e) {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value;
+    const phone = document.getElementById('cf-phone').value;
+    const email = document.getElementById('cf-email').value;
+    const service = document.getElementById('cf-service').value;
+    const message = document.getElementById('cf-message').value;
+
+    let text = `Hello FORMA! I'd like to enquire about your services.%0A%0A`;
+    text += `*Name:* ${name}%0A`;
+    text += `*Phone:* ${phone}%0A`;
+    if (email) text += `*Email:* ${email}%0A`;
+    if (service) text += `*Service Required:* ${service}%0A`;
+    if (message) text += `*Message:* ${message}%0A`;
+
+    window.open(`https://wa.me/919821432122?text=${text}`, '_blank');
+  }
+
+  // Inquire product
+  function inquireProduct(name) {
+    const text = `Hello FORMA! I'm interested in the *${name}*. Could you please share more details, customisation options, and pricing? Thank you!`;
+    window.open(`https://wa.me/919821432122?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // Init on load
+  window.addEventListener('load', () => {
+    initReveal();
+  });
+</script>
+</body>
+</html>
